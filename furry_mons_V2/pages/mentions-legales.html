@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#82C8BA" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            fm: {
+              sky: "#9EDCF5",
+              mint: "#82C8BA",
+              lilac: "#E7CBDF",
+              cocoa: "#936656"
+            }
+          },
+          fontFamily: {
+            display: ["Ubuntu", "system-ui", "sans-serif"],
+            body: ['"Ubuntu"', "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            soft: "0 10px 30px rgba(0,0,0,.08)"
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/custom.css" />
+  <script defer src="/assets/js/app.js"></script>
+
+  <title>Mentions légales & Confidentialité — Furry Mons</title>
+  <meta name="description" content="Mentions légales et politique de confidentialité du site Furry Mons." />
+</head>
+
+<body class="font-body text-black/90 bg-gradient-to-b from-fm-sky/40 via-white to-fm-lilac/30 min-h-screen">
+  <div id="siteHeader"></div>
+
+  <main class="mx-auto max-w-6xl px-4">
+    <!-- Hero -->
+    <section class="pt-10 md:pt-16">
+      <div class="rounded-3xl border border-black/10 bg-gradient-to-br from-white/70 via-fm-sky/25 to-fm-lilac/40 shadow-soft p-6 md:p-10 overflow-hidden relative">
+        <div class="absolute -top-16 -right-16 h-56 w-56 rounded-full bg-fm-mint/25 blur-2xl"></div>
+        <div class="absolute -bottom-20 -left-16 h-64 w-64 rounded-full bg-fm-sky/25 blur-2xl"></div>
+
+        <div class="relative">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 border border-black/10 text-xs">
+            <span class="h-2 w-2 rounded-full bg-fm-mint"></span>
+            Informations légales • RGPD • Cookies
+          </div>
+
+          <h1 class="mt-4 font-display text-4xl md:text-6xl leading-[0.95] tracking-tight">
+            Mentions légales &<br class="hidden md:block" /> Confidentialité
+          </h1>
+
+          <p class="mt-4 text-base md:text-lg opacity-80 max-w-3xl">
+            Ici tu trouveras les informations obligatoires (éditeur, hébergement) ainsi que nos pratiques
+            concernant les données personnelles (RGPD), le suivi et les cookies.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#mentions" class="px-5 py-3 rounded-2xl bg-fm-mint/80 hover:bg-fm-mint text-black font-medium shadow-soft border border-black/10 transition">
+              Mentions légales
+            </a>
+            <a href="#conf" class="px-5 py-3 rounded-2xl bg-white hover:bg-black/5 text-black font-medium border border-black/10 transition">
+              Confidentialité (RGPD)
+            </a>
+            <a href="#cookies" class="px-5 py-3 rounded-2xl bg-white hover:bg-black/5 text-black font-medium border border-black/10 transition">
+              Cookies
+            </a>
+          </div>
+
+          <p class="mt-6 text-xs opacity-70">
+            Dernière mise à jour : <span class="font-semibold">[01/03/2026]</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layout -->
+    <section class="mt-10 md:mt-14 grid lg:grid-cols-12 gap-6 items-start">
+      <!-- Sticky summary -->
+      <aside class="lg:col-span-4 lg:sticky lg:top-24">
+        <div class="rounded-3xl border border-black/10 bg-white/70 shadow-soft p-6">
+          <div class="text-xs font-semibold opacity-70">Sommaire</div>
+          <nav class="mt-4 grid gap-2 text-sm">
+            <a class="drawerlink" href="#mentions">1. Mentions légales</a>
+            <a class="drawerlink" href="#conf">2. Confidentialité (RGPD)</a>
+            <a class="drawerlink" href="#cookies">3. Cookies</a>
+            <a class="drawerlink" href="#contact">4. Contact</a>
+          </nav>
+
+         
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <div class="lg:col-span-8 grid gap-6">
+        <!-- Mentions -->
+        <article id="mentions" class="rounded-3xl border border-black/10 bg-white/70 shadow-soft p-6 md:p-8">
+          <h2 class="font-display text-3xl md:text-4xl tracking-tight">1) Mentions légales</h2>
+          <p class="mt-2 text-sm opacity-80">
+            Conformément aux dispositions légales applicables, les informations suivantes précisent l’identité
+            des responsables de l’édition et de l’hébergement du site.
+          </p>
+
+          <div class="mt-6 grid md:grid-cols-2 gap-4">
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-5">
+              <div class="text-xs font-semibold opacity-70">Éditeur du site</div>
+              <ul class="mt-3 text-sm grid gap-1">
+                <li><span class="font-semibold">Nom / structure :</span>Furry Mons / Association de fait</li>
+                <li><span class="font-semibold">Responsable :</span> Sampaix Amélien</li>
+                <li><span class="font-semibold">Email :</span> furry.mons@gmail.com</li>
+                <li><span class="font-semibold">Localisation :</span> Mons, Belgique</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-5">
+              <div class="text-xs font-semibold opacity-70">Hébergement</div>
+              <ul class="mt-3 text-sm grid gap-1">
+                <li><span class="font-semibold">Hébergeur :</span> Netlify</li>
+                <li><span class="font-semibold">Adresse :</span> 123 Rue de l’Hébergement, <br> 1000 Bruxelles</li>
+                <li><span class="font-semibold">Site :</span> <a class="link" href="https://www.netlify.com/" target="_blank" rel="noopener">www.netlify.com</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-6 rounded-2xl border border-black/10 bg-fm-sky/20 p-5 text-sm">
+            <div class="font-semibold">Propriété intellectuelle</div>
+            <p class="mt-2 opacity-80">
+              Les contenus (textes, visuels, logos, éléments graphiques) publiés sur ce site restent la propriété
+              de leurs auteurs et/ou ayants droit. Toute reproduction non autorisée est interdite.
+            </p>
+          </div>
+        </article>
+
+        <!-- Confidentialité -->
+        <article id="conf" class="rounded-3xl border border-black/10 bg-white/70 shadow-soft p-6 md:p-8">
+          <h2 class="font-display text-3xl md:text-4xl tracking-tight">2) Politique de confidentialité (RGPD)</h2>
+          <p class="mt-2 text-sm opacity-80">
+            Cette section explique quelles données sont collectées, pourquoi, et quels sont tes droits.
+          </p>
+
+          <div class="mt-6 grid gap-4">
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-5">
+              <div class="text-xs font-semibold opacity-70">Données collectées</div>
+              <p class="mt-2 text-sm opacity-80">
+                Nous collectons uniquement les données nécessaires au fonctionnement du site et au traitement des demandes :
+              </p>
+              <ul class="mt-3 text-sm grid gap-2 list-disc pl-5">
+                <li>Formulaires (contact / candidature) : pseudo/nom, email, message, liens partagés.</li>
+                <li>Données techniques minimales : informations de navigation transmises par ton navigateur (logs serveur).</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-5">
+              <div class="text-xs font-semibold opacity-70">Finalités</div>
+              <ul class="mt-3 text-sm grid gap-2 list-disc pl-5">
+                <li>Répondre aux messages envoyés via le formulaire.</li>
+                <li>Gérer les candidatures et demandes liées à la communauté.</li>
+                <li>Assurer la sécurité et le bon fonctionnement du site (logs techniques).</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-5">
+              <div class="text-xs font-semibold opacity-70">Base légale</div>
+              <ul class="mt-3 text-sm grid gap-2 list-disc pl-5">
+                <li>Consentement : lorsque tu envoies volontairement un formulaire.</li>
+                <li>Intérêt légitime : sécurité, prévention d’abus, stabilité du service.</li>
+              </ul>
+            </div>
+
+            <div class="rounded-2xl border border-black/10 bg-fm-lilac/25 p-5">
+              <div class="text-xs font-semibold opacity-70">Durée de conservation</div>
+              <p class="mt-2 text-sm opacity-80">
+                Les données des formulaires sont conservées le temps nécessaire pour traiter ta demande,
+                puis supprimées dans un délai raisonnable (ex : <span class="font-semibold">[6 mois]</span>).
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-5">
+              <div class="text-xs font-semibold opacity-70">Tes droits</div>
+              <p class="mt-2 text-sm opacity-80">
+                Tu peux demander l’accès, la rectification, l’effacement, la limitation ou l’opposition au traitement,
+                ainsi que la portabilité lorsque applicable.
+              </p>
+              <p class="mt-3 text-sm opacity-80">
+                Pour exercer ces droits : écris-nous à <span class="font-semibold">furry.mons@gmail.com</span>.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-black/10 bg-fm-sky/20 p-5 text-sm">
+              <div class="font-semibold">Services tiers</div>
+              <p class="mt-2 opacity-80">
+                Le site peut inclure des liens vers des plateformes externes (Telegram, Instagram, etc.).
+                En quittant le site, la politique de confidentialité du service tiers s’applique.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cookies -->
+        <article id="cookies" class="rounded-3xl border border-black/10 bg-white/70 shadow-soft p-6 md:p-8">
+          <h2 class="font-display text-3xl md:text-4xl tracking-tight">3) Cookies</h2>
+          <p class="mt-2 text-sm opacity-80">
+            Le site est conçu pour être simple. Par défaut, nous n’utilisons pas de cookies publicitaires.
+          </p>
+
+          <div class="mt-6 grid gap-4">
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-5">
+              <div class="text-xs font-semibold opacity-70">Cookies strictement nécessaires</div>
+              <p class="mt-2 text-sm opacity-80">
+                Ils peuvent être utilisés uniquement pour garantir des fonctions essentielles (ex : sécurité).
+                Si aucun cookie n’est utilisé, tu peux indiquer ici : <span class="font-semibold">“Aucun cookie.”</span>
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-black/10 bg-white/70 p-5">
+              <div class="text-xs font-semibold opacity-70">Mesure d’audience (optionnel)</div>
+              <p class="mt-2 text-sm opacity-80">
+                Si tu ajoutes une mesure d’audience (Plausible, Matomo, GA…), indique ici le service, la finalité,
+                et comment désactiver/refuser.
+              </p>
+            </div>
+
+            <div class="rounded-2xl border border-black/10 bg-fm-lilac/25 p-5 text-sm">
+              <div class="font-semibold">Gérer les cookies</div>
+              <p class="mt-2 opacity-80">
+                Tu peux gérer les cookies depuis les paramètres de ton navigateur (suppression, blocage, exceptions).
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Contact -->
+        <article id="contact" class="rounded-3xl border border-black/10 bg-white/70 shadow-soft p-6 md:p-8">
+          <h2 class="font-display text-3xl md:text-4xl tracking-tight">4) Contact</h2>
+          <p class="mt-2 text-sm opacity-80">
+            Pour toute question liée à ces informations, écris-nous :
+          </p>
+
+          <div class="mt-6 rounded-2xl border border-black/10 bg-gradient-to-br from-white/70 via-fm-sky/25 to-fm-mint/20 p-5">
+            <div class="text-sm">
+              <div><span class="font-semibold">Email :</span> furry.mons@gmail.com</div> 
+              <div class="mt-1 opacity-80">Ou via la page <a class="link" href="/pages/contact.html">Contact</a>.</div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="/pages/contact.html" class="px-5 py-3 rounded-2xl bg-fm-mint/80 hover:bg-fm-mint border border-black/10 font-medium transition">
+              Aller au formulaire contact
+            </a>
+            <a href="#top" class="px-5 py-3 rounded-2xl bg-white hover:bg-black/5 border border-black/10 font-medium transition">
+              Remonter
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bottom spacing -->
+    <div class="h-10"></div>
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>

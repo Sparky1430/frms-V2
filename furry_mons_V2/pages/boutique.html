@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#82C8BA" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { fm: { sky:"#9EDCF5", mint:"#82C8BA", lilac:"#E7CBDF", cocoa:"#936656" } },
+          fontFamily: { display: ['"Sakalangkong"', "system-ui", "sans-serif"], body: ['"Ubuntu"', "system-ui", "sans-serif"] },
+          boxShadow: { soft: "0 10px 30px rgba(0,0,0,.08)" }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/custom.css" />
+  <script defer src="/assets/js/app.js"></script>
+
+  <title>Boutique — Furry Mons</title>
+  <meta name="description" content="Boutique officielle Furry Mons (SumUp)." />
+</head>
+
+<body class="font-body text-black/90 bg-gradient-to-b from-fm-sky/40 via-white to-fm-lilac/30 min-h-screen">
+  <div id="siteHeader"></div>
+
+  <main class="mx-auto max-w-6xl px-4">
+    <section class="pt-10 md:pt-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 border border-black/10 text-xs">
+            <span class="h-2 w-2 rounded-full bg-fm-mint"></span>
+            Boutique • SumUp
+          </div>
+          <h1 class="mt-4 font-display text-4xl md:text-5xl tracking-tight">Boutique</h1>
+          <p class="mt-2 opacity-80 max-w-2xl">
+            Retrouve tous les produits Furry Mons directement ici.
+            Si l’intégration ne s’affiche pas, utilise le bouton ci-dessous.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <a id="openStoreTop"
+             class="px-5 py-3 rounded-2xl bg-fm-mint/80 hover:bg-fm-mint border border-black/10 font-medium transition shadow-soft"
+             href="https://furry-mons-boutique.sumupstore.com/produits"
+             target="_blank" rel="noopener">
+            Ouvrir la boutique
+          </a>
+          <button id="reloadFrame"
+                  class="px-5 py-3 rounded-2xl bg-white hover:bg-black/5 border border-black/10 font-medium transition">
+            Recharger
+          </button>
+        </div>
+      </div>
+
+      <!-- Wrapper -->
+      <div class="mt-8 rounded-3xl border border-black/10 bg-white/70 shadow-soft overflow-hidden">
+        <!-- Info bar -->
+        <div class="px-5 py-4 border-b border-black/10 bg-white/60 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-sm">
+            <span class="font-semibold">Lien :</span>
+            <span class="font-mono text-xs bg-white/70 border border-black/10 rounded px-2 py-1">
+              furry-mons-boutique.sumupstore.com/produits
+            </span>
+          </div>
+
+          <div id="frameStatus" class="text-xs opacity-70">
+            Chargement…
+          </div>
+        </div>
+
+        <!-- Iframe area -->
+        <div class="relative">
+          <!-- Skeleton -->
+          <div id="frameSkeleton" class="absolute inset-0 p-6 grid gap-4 bg-gradient-to-b from-white/70 to-white/40">
+            <div class="h-6 w-56 rounded bg-black/10"></div>
+            <div class="h-4 w-80 rounded bg-black/10"></div>
+            <div class="h-4 w-72 rounded bg-black/10"></div>
+            <div class="h-64 rounded-2xl bg-black/10"></div>
+            <div class="h-64 rounded-2xl bg-black/10"></div>
+          </div>
+
+          <!-- Iframe -->
+          <iframe
+            id="storeFrame"
+            title="Boutique Furry Mons"
+            src="https://furry-mons-boutique.sumupstore.com/produits"
+            class="w-full"
+            style="height: 78vh; min-height: 720px;"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation"
+          ></iframe>
+        </div>
+
+        <!-- Fallback -->
+        <div id="frameFallback" class="hidden p-6 border-t border-black/10 bg-white/60">
+          <div class="rounded-2xl border border-black/10 bg-fm-lilac/25 p-5">
+            <div class="font-semibold">L’intégration semble bloquée</div>
+            <p class="mt-2 text-sm opacity-80">
+              Certains services empêchent l’affichage en iframe. Aucun souci : ouvre la boutique dans un nouvel onglet.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a class="pill"
+                 href="https://furry-mons-boutique.sumupstore.com/produits"
+                 target="_blank" rel="noopener">
+                Ouvrir la boutique (nouvel onglet)
+              </a>
+              <button id="copyStoreLink" class="pill">Copier le lien</button>
+              <span id="copyHint" class="text-xs opacity-70"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs opacity-70">
+        Astuce : si tu veux une intégration 100% garantie, on peut aussi faire une page “Boutique” avec des cartes produits
+        (images + prix) qui pointent vers SumUp.
+      </p>
+    </section>
+
+    <div class="h-10"></div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script>
+    const STORE_URL = "https://furry-mons-boutique.sumupstore.com/produits";
+    const frame = document.getElementById("storeFrame");
+    const skeleton = document.getElementById("frameSkeleton");
+    const status = document.getElementById("frameStatus");
+    const fallback = document.getElementById("frameFallback");
+    const reloadBtn = document.getElementById("reloadFrame");
+    const copyBtn = document.getElementById("copyStoreLink");
+    const copyHint = document.getElementById("copyHint");
+
+    // When iframe loads, we hide skeleton
+    let loaded = false;
+
+    function showLoaded() {
+      loaded = true;
+      skeleton?.classList.add("hidden");
+      status.textContent = "Chargé ✅";
+    }
+
+    // Some providers block iframe; you can't detect it perfectly,
+    // but we can show fallback if it doesn't load after X seconds.
+    const FAILSAFE_MS = 4500;
+    const failsafe = setTimeout(() => {
+      if (!loaded) {
+        skeleton?.classList.add("hidden");
+        status.textContent = "Affichage limité (iframe bloquée ?) ⚠️";
+        fallback?.classList.remove("hidden");
+      }
+    }, FAILSAFE_MS);
+
+    frame.addEventListener("load", () => {
+      clearTimeout(failsafe);
+      showLoaded();
+      // If the page is blocked, some browsers still may trigger load;
+      // we keep fallback hidden unless user needs it.
+    });
+
+    reloadBtn.addEventListener("click", () => {
+      loaded = false;
+      fallback?.classList.add("hidden");
+      skeleton?.classList.remove("hidden");
+      status.textContent = "Rechargement…";
+      frame.src = STORE_URL + (STORE_URL.includes("?") ? "&" : "?") + "r=" + Date.now();
+      setTimeout(() => { if (!loaded) fallback?.classList.remove("hidden"); }, FAILSAFE_MS);
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(STORE_URL);
+        copyHint.textContent = "Lien copié ✅";
+        setTimeout(() => (copyHint.textContent = ""), 1200);
+      } catch {
+        copyHint.textContent = "Copie impossible.";
+      }
+    });
+  </script>
+</body>
+</html>

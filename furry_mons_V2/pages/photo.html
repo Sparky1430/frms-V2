@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#82C8BA" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { fm: { sky:"#9EDCF5", mint:"#82C8BA", lilac:"#E7CBDF", cocoa:"#936656" } },
+          fontFamily: { display: ['"Sakalangkong"', "system-ui", "sans-serif"], body: ['"Ubuntu"', "system-ui", "sans-serif"] },
+          boxShadow: { soft: "0 10px 30px rgba(0,0,0,.08)" }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="/assets/css/custom.css" />
+  <script defer src="/assets/js/app.js"></script>
+  <script defer src="/assets/js/photos.js"></script>
+
+  <title>Furry Mons - Photos</title>
+  <meta name="description" content="Albums photo Furry Mons : meets et événements." />
+</head>
+
+<body class="font-body text-black/90 bg-gradient-to-b from-fm-sky/40 via-white to-fm-lilac/30 min-h-screen">
+  <div id="siteHeader"></div>
+
+  <main class="mx-auto max-w-6xl px-4">
+    <section class="pt-10 md:pt-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 border border-black/10 text-xs">
+            <span class="h-2 w-2 rounded-full bg-fm-mint"></span>
+            Albums • Meets & Events
+          </div>
+          <h1 class="mt-4 font-display text-4xl md:text-5xl tracking-tight">Photos</h1>
+          <p class="mt-2 opacity-80 max-w-2xl">
+            Une sélection d’albums. Chaque carte ouvre l’album Google Photos complet.
+          </p>
+        </div>
+
+        <div class="w-full md:w-auto">
+          <input id="albumSearch"
+                 class="w-full md:w-80 px-4 py-3 rounded-2xl border border-black/10 bg-white/80"
+                 placeholder="Rechercher (ex: FurBar, 2026, Mons…)" />
+        </div>
+      </div>
+
+      <div id="albumGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+      <template id="albumCardTpl">
+        <article class="group rounded-3xl border border-black/10 bg-white/70 shadow-soft overflow-hidden hover:-translate-y-0.5 transition">
+          <!-- Cover -->
+          <a data-open class="block relative aspect-[16/10] bg-black/5 overflow-hidden" target="_blank" rel="noopener">
+            <img data-cover class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition" alt="" />
+
+            <!-- overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/0"></div>
+
+            <!-- badges -->
+            <div class="absolute bottom-2 right-1 flex gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs border border-white/30 bg-white/15 text-white backdrop-blur" style="display: none;">
+                <span class="h-2 w-2 rounded-full bg-fm-mint"></span>
+                <span data-type >MEET</span>
+              </span>
+
+              <span class="inline-flex items-center px-3 py-1.5 rounded-full text-xs border border-white/30 bg-white/15 text-white backdrop-blur">
+                <span data-date>—</span>
+              </span>
+            </div>
+
+            <!-- title -->
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <div class="text-white text-lg font-semibold leading-tight" data-title></div>
+              <div class="text-white text-xs opacity-80 mt-1" data-meta></div>
+            </div>
+          </a>
+
+          <!-- Body -->
+          <div class="p-5">
+            <p class="text-sm opacity-80 line-clamp-3" data-desc></p>
+
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a data-open2 class="pill" target="_blank" rel="noopener">Ouvrir l’album</a>
+              <button data-copy class="pill"></button>
+            </div>
+          </div>
+        </article>
+      </template>
+
+      
+    </section>
+
+    <div class="h-10"></div>
+    
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>

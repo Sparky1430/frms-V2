@@ -1,0 +1,36 @@
+<header class="sticky top-0 z-50 bg-white/70 backdrop-blur border-b border-black/10">
+  <nav class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-3 group">
+      <div class="h-10 w-10 rounded-2xl bg-gradient-to-br  "> <img src="../assets/img/favicon.png" alt="logo-frms" class="rounded"></div>
+      <div class="leading-tight">
+        <div class="font-dis text-lg tracking-tight">Furry Mons</div>
+        <div class="text-xs opacity-70">Communauté Furry • Mons</div>
+      </div>
+    </a>
+
+    <button id="navToggle" class="md:hidden inline-flex items-center justify-center h-10 w-10 rounded-2xl border border-black/10 bg-white hover:bg-black/5" aria-label="Ouvrir le menu">
+      <span class="text-lg">☰</span>
+    </button>
+
+    <ul id="navMenu" class="hidden md:flex items-center gap-6 text-sm">
+      <li><a data-nav href="/index.html" class="navlink">Accueil</a></li>
+      <li><a data-nav href="/pages/artistes.html" class="navlink">Artistes</a></li>
+      <li><a data-nav href="/pages/evenements.html" class="navlink">Événements</a></li>
+      <li><a data-nav href="/pages/photo.html" class="navlink">Photo</a></li>
+      <li><a id="badgeLink" class="navlink" href="https://furry-mons-boutique.sumupstore.com/" target="_blank" rel="noopener">Boutique</a></li>
+      <li><a data-nav href="/pages/contact.html" class="navlink">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div id="navDrawer" class="md:hidden hidden border-t border-black/10 bg-white/85 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-3 grid gap-2 text-sm">
+      <a data-nav href="/index.html" class="drawerlink">Accueil</a>
+      <a data-nav href="/pages/artistes.html" class="drawerlink">Artistes</a>
+      <a data-nav href="/pages/evenements.html" class="drawerlink">Événements</a>
+      <a data-nav href="/pages/photo.html" class="drawerlink">Photo</a>
+      <a id="badgeLinkMobile" class="drawerlink" href="#" target="_blank" rel="noopener">Boutique</a>
+      <a data-nav href="/pages/contact.html" class="drawerlink">Contact</a>
+     
+    </div>
+  </div>
+</header>

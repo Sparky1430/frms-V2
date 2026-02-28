@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#82C8BA" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Sakalangkong: ajoute le fichier dans /assets/fonts et laisse custom.css gérer @font-face.
+       Si tu as une source web/licence valide, tu peux remplacer le @font-face par un lien CDN. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          fm: {
+            sky: "#9EDCF5",
+            mint: "#82C8BA",
+            lilac: "#E7CBDF",
+            cocoa: "#936656"
+          }
+        },
+        fontFamily: {
+          display: ['"Sakalangkong"', 'system-ui', 'sans-serif'],
+          body: ['"Ubuntu"', 'system-ui', 'sans-serif']
+        },
+        boxShadow: {
+          soft: "0 10px 30px rgba(0,0,0,.08)"
+        }
+      }
+    }
+  }
+</script>
+  <link rel="stylesheet" href="/assets/css/custom.css" />
+  <script defer src="/assets/js/app.js"></script>
+</head>
+<body class="font-body text-black/90 bg-gradient-to-b from-fm-sky/40 via-white to-fm-lilac/30 min-h-screen">
+  <title>Furry Mons — Artistes</title>
+  <meta name="description" content="Découvre les artistes de la communauté Furry Mons." />
+</head>
+<body class="font-body text-black/90 bg-gradient-to-b from-fm-sky/40 via-white to-fm-lilac/30 min-h-screen">
+  <div id="siteHeader"></div>
+
+  <main class="mx-auto max-w-6xl px-4">
+    <section class="pt-10 md:pt-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h1 class="font-body text-4xl md:text-5xl tracking-tight">Artistes</h1>
+          <p class="mt-2 opacity-80 max-w-2xl">Une vitrine simple et claire des talents de la commu.</p>
+        </div>
+        <div class="w-full md:w-auto">
+          <input id="artistSearch" class="w-full md:w-80 px-4 py-3 rounded-2xl border border-black/10 bg-white/80" placeholder="Rechercher un nom, un style…" />
+        </div>
+      </div>
+
+      <div id="artistGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Cartes (démo) : remplace par ton contenu -->
+      </div>
+
+      <template id="artistCardTpl">
+        <article class="rounded-3xl border border-black/10 bg-white/70 shadow-soft overflow-hidden">
+          <div class="p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-semibold text-lg" data-name></h3>
+                <p class="text-xs opacity-70" data-tags></p>
+              </div>
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs border border-black/10 bg-fm-sky/40">Art</span>
+            </div>
+            <p class="mt-3 text-sm opacity-80" data-desc></p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <a class="pill" data-link target="_blank" rel="noopener">Info & Portfolio </a>
+              <button class="pill" data-contact></button>
+            </div>
+          </div>
+        </article>
+      </template>
+
+      <div id="contactModal" class="hidden fixed inset-0 z-50">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative mx-auto max-w-lg px-4 py-10">
+          <div class="rounded-3xl bg-white shadow-soft border border-black/10 overflow-hidden">
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <div class="text-xs font-semibold opacity-70">Contact artiste</div>
+                  <div id="modalName" class="mt-1 text-xl font-semibold"></div>
+                </div>
+                <button id="closeModal" class="h-10 w-10 rounded-2xl border border-black/10 hover:bg-black/5">✕</button>
+              </div>
+
+              <div class="mt-5 grid gap-3 text-sm">
+                <div class="rounded-2xl border border-black/10 bg-fm-lilac/30 p-4">
+                  <div class="text-xs font-semibold opacity-70">Message (copier/coller)</div>
+                  <p id="modalText" class="mt-2 opacity-90"></p>
+                </div>
+                <button id="copyBtn" class="px-4 py-3 rounded-2xl bg-fm-mint/80 hover:bg-fm-mint border border-black/10 font-medium transition">Copier le message</button>
+                <p id="copyHint" class="text-xs opacity-70"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const artists = [
+          { name: "Isabelle_Bun", tags: "Photographe & Graphiste", desc: "Elle capture des images fortes et crée des visuels percutants. Elle allie créativité, sens du détail et maîtrise technique pour donner vie aux idées, que ce soit à travers la photographie ou le design graphique.", link: "https://example.com" },
+          { name: "Koro", tags: "Commusionneur et dessinateur", desc: "Il crée des illustrations originales et réalise des commandes personnalisées. Il donne vie a vos fursonas avec un style expressif, soigné et fidèle à l’univers de chaque client..", link: "https://ko-fi.com/koroarts" } ,
+          { name: "Sparky", tags: "Web designer", desc: "Il conçoit des interfaces modernes et intuitives. Il allie créativité et sens de l’expérience utilisateur pour créer des sites esthétiques, cohérents et performants.", link: "https://sampaixamelien.netlify.app/" },
+        ];
+
+        const grid = document.getElementById("artistGrid");
+        const tpl = document.getElementById("artistCardTpl");
+        const search = document.getElementById("artistSearch");
+
+        function render(list){
+          grid.innerHTML = "";
+          list.forEach(a => {
+            const node = tpl.content.cloneNode(true);
+            node.querySelector("[data-name]").textContent = a.name;
+            node.querySelector("[data-tags]").textContent = a.tags;
+            node.querySelector("[data-desc]").textContent = a.desc;
+            node.querySelector("[data-link]").setAttribute("href", a.link);
+            node.querySelector("[data-contact]").addEventListener("click", () => openContact(a.name));
+            grid.appendChild(node);
+          });
+        }
+
+        const modal = document.getElementById("contactModal");
+        const closeModalBtn = document.getElementById("closeModal");
+        const copyBtn = document.getElementById("copyBtn");
+        const copyHint = document.getElementById("copyHint");
+
+        function openContact(name){
+          document.getElementById("modalName").textContent = name;
+          document.getElementById("modalText").textContent =
+            `Salut ${name} ! Je viens de Furry Mons. Tu as un lien/infos pour tes commissions ? Merci 🐾`;
+          modal.classList.remove("hidden");
+        }
+
+        function closeContact(){ modal.classList.add("hidden"); }
+
+        closeModalBtn.addEventListener("click", closeContact);
+        modal.addEventListener("click", (e) => { if(e.target === modal.firstElementChild) closeContact(); });
+
+        copyBtn.addEventListener("click", async () => {
+          try{
+            await navigator.clipboard.writeText(document.getElementById("modalText").textContent);
+            copyHint.textContent = "Copié ✅";
+          }catch{
+            copyHint.textContent = "Copie impossible (selon navigateur).";
+          }
+        });
+
+        search.addEventListener("input", () => {
+          const q = search.value.toLowerCase().trim();
+          render(artists.filter(a =>
+            a.name.toLowerCase().includes(q) ||
+            a.tags.toLowerCase().includes(q)
+          ));
+        });
+
+        render(artists);
+      </script>
+    </section>
+
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>

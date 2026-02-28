@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#82C8BA" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Sakalangkong: ajoute le fichier dans /assets/fonts et laisse custom.css gérer @font-face.
+       Si tu as une source web/licence valide, tu peux remplacer le @font-face par un lien CDN. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          fm: {
+            sky: "#9EDCF5",
+            mint: "#82C8BA",
+            lilac: "#E7CBDF",
+            cocoa: "#936656"
+          }
+        },
+        fontFamily: {
+          display: ['"Sakalangkong"', 'system-ui', 'sans-serif'],
+          body: ['"Ubuntu"', 'system-ui', 'sans-serif']
+        },
+        boxShadow: {
+          soft: "0 10px 30px rgba(0,0,0,.08)"
+        }
+      }
+    }
+  }
+</script>
+  <link rel="stylesheet" href="/assets/css/custom.css" />
+  <script defer src="/assets/js/app.js"></script>
+</head>
+<body class="font-body text-black/90 bg-gradient-to-b from-fm-sky/40 via-white to-fm-lilac/30 min-h-screen">
+  <title>Furry Mons — Candidature</title>
+  <meta name="description" content="Candidature / formulaire pour la communauté Furry Mons." />
+</head>
+<body class="font-body text-black/90 bg-gradient-to-b from-fm-sky/40 via-white to-fm-lilac/30 min-h-screen">
+  <div id="siteHeader"></div>
+
+  <main class="mx-auto max-w-6xl px-4">
+    <section class="pt-10 md:pt-14">
+      <h1 class="font-body text-4xl md:text-5xl tracking-tight">Candidature</h1>
+      <p class="mt-2 opacity-80 max-w-2xl">Formulaire simple (Netlify Forms ready si tu veux).</p>
+
+      <div class="mt-8 rounded-3xl border border-black/10 bg-white/70 shadow-soft p-6 md:p-8">
+        <form name="candidature" method="POST" data-netlify="true" class="grid gap-4">
+          <input type="hidden" name="form-name" value="candidature" />
+          <div class="grid md:grid-cols-2 gap-4">
+            <label class="grid gap-2 text-sm">
+              <span class="font-semibold">Pseudo</span>
+              <input name="pseudo" required class="px-4 py-3 rounded-2xl border border-black/10 bg-white/80" />
+            </label>
+            <label class="grid gap-2 text-sm">
+              <span class="font-semibold">Email</span>
+              <input name="email" type="email" required class="px-4 py-3 rounded-2xl border border-black/10 bg-white/80" />
+            </label>
+          </div>
+
+          <label class="grid gap-2 text-sm">
+            <span class="font-semibold">Lien portfolio / réseaux</span>
+            <input name="link" class="px-4 py-3 rounded-2xl border border-black/10 bg-white/80" placeholder="https://…" />
+          </label>
+
+          <label class="grid gap-2 text-sm">
+            <span class="font-semibold">Message</span>
+            <textarea name="message" rows="5" class="px-4 py-3 rounded-2xl border border-black/10 bg-white/80" placeholder="Explique ta demande…"></textarea>
+          </label>
+
+          <button class="mt-2 px-5 py-3 rounded-2xl bg-fm-mint/80 hover:bg-fm-mint border border-black/10 font-medium transition">
+            Envoyer
+          </button>
+
+          <p class="text-xs opacity-70">
+            (Netlify) Les soumissions seront visibles dans l’onglet “Forms” du site.
+          </p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>

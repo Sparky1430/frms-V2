@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#82C8BA" />
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Sakalangkong: ajoute le fichier dans /assets/fonts et laisse custom.css gérer @font-face.
+       Si tu as une source web/licence valide, tu peux remplacer le @font-face par un lien CDN. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          fm: {
+            sky: "#9EDCF5",
+            mint: "#82C8BA",
+            lilac: "#E7CBDF",
+            cocoa: "#936656"
+          }
+        },
+        fontFamily: {
+          display: ['"Sakalangkong"', 'system-ui', 'sans-serif'],
+          body: ['"Ubuntu"', 'system-ui', 'sans-serif']
+        },
+        boxShadow: {
+          soft: "0 10px 30px rgba(0,0,0,.08)"
+        }
+      }
+    }
+  }
+</script>
+  <link rel="stylesheet" href="/assets/css/custom.css" />
+  <script defer src="/assets/js/app.js"></script>
+</head>
+<body class="font-body text-black/90 bg-gradient-to-b from-fm-sky/40 via-white to-fm-lilac/30 min-h-screen">
+  <title>Furry Mons — Événements</title>
+  <meta name="description" content="Agenda des événements Furry Mons à Mons." />
+</head>
+<body class="font-body text-black/90 bg-gradient-to-b from-fm-sky/40 via-white to-fm-lilac/30 min-h-screen">
+  <div id="siteHeader"></div>
+
+  <main class="mx-auto max-w-6xl px-4">
+    <section class="pt-10 md:pt-14">
+      <h1 class="font-body text-4xl md:text-5xl tracking-tight">Événements</h1>
+      <p class="mt-2 opacity-80 max-w-2xl">Agenda clair, exportable, simple à maintenir.</p>
+
+      <div class="mt-8 grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 rounded-3xl border border-black/10 bg-white/70 shadow-soft p-6">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-semibold opacity-70">Prochains</div>
+              <div class="text-lg font-semibold">Agenda</div>
+            </div>
+            <button id="addToCal" class="pill"><svg fill="#000000" width="35px" height="35px" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M984 612L789 414q-4-4-8.5-2t-4.5 7v95q-90 15-163 53-82 42-142.5 111T384 829q-13 40-16 82-1 23 0 46 1 4 5.5 4.5t5.5-3.5q16-58 52-106 43-59 106-95 60-34 128-43 56-8 111 0v103q0 4 4.5 6t8.5-1l195-199q2-2 2-5t-2-6zM70 252v447q0 14 9.5 23.5T103 732h246q7 0 12-4.5t5-11.5v-22q0-7-5-12t-12-5H125V296h568v87q0 7 4.5 12t11.5 5h21q7 0 12-5t5-12V252H70zm677-32v-55q0-13-9.5-23T714 132H613v-13q0-12-6-23t-16.5-17-22.5-6-22.5 6T529 96t-6 23v13H293v-13q0-19-13-32t-31.5-13T217 87t-13 32v13H103q-14 0-23.5 10T70 165v55h677z"/></svg></button>
+          </div>
+
+          <div id="eventList" class="mt-5 grid gap-3"></div>
+
+          <template id="eventTpl">
+            <article class="rounded-2xl border border-black/10 bg-white/70 p-4 flex items-start justify-between gap-4">
+              <div>
+                <div class="text-sm font-semibold" data-title></div>
+                <div class="mt-1 text-xs opacity-70" data-meta></div>
+              </div>
+              <a class="pill" data-more href="#"></a>
+            </article>
+          </template>
+        </div>
+
+        <!-- <aside class="rounded-3xl border border-black/10 bg-gradient-to-br from-white/70 via-fm-lilac/30 to-fm-sky/30 shadow-soft p-6">
+          <div class="text-xs font-semibold opacity-70">Conseil</div>
+          <div class="mt-2 text-lg font-semibold">Mise à jour ultra simple</div>
+          <p class="mt-2 text-sm opacity-80">
+            Les événements sont dans un tableau JS. Tu peux ensuite les sortir depuis un JSON/Google Sheet si tu veux.
+          </p>
+          <div class="mt-4 text-sm">
+            Fichier : <span class="font-mono text-xs bg-white/70 border border-black/10 rounded px-2 py-1">pages/evenements.html</span>
+          </div>
+        </aside> -->
+      </div>
+
+      <script>
+        const events = [
+          { title: "FurBar — Mars 2026", date: "2026-03-07", time: "14:00", location: "Citizen Fox", url: "#" },
+          
+        ];
+
+        const list = document.getElementById("eventList");
+        const tpl = document.getElementById("eventTpl");
+
+        function render(){
+          list.innerHTML = "";
+          events
+            .sort((a,b) => a.date.localeCompare(b.date))
+            .forEach(e => {
+              const node = tpl.content.cloneNode(true);
+              node.querySelector("[data-title]").textContent = e.title;
+              node.querySelector("[data-meta]").textContent = `${e.date} • ${e.time } • ${e.location}`;
+              node.querySelector("[data-more]").setAttribute("href", e.url);
+              list.appendChild(node);
+            });
+        }
+
+        function makeICS(){
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Furry Mons//Agenda//FR",
+    "CALSCALE:GREGORIAN"
+  ];
+
+  events.forEach((e, i) => {
+    const dt = e.date.replaceAll("-","") + "T" + e.time.replace(":","") + "01";
+
+    lines.push("BEGIN:VEVENT");
+    lines.push(`UID:furrymons-${i}-${dt}@furrymons`);
+    lines.push(`DTSTART;TZID=Europe/Brussels:${dt}`);
+    lines.push(`SUMMARY:${e.title}`);
+    lines.push(`LOCATION:${e.location}`);
+    lines.push("END:VEVENT");
+  });
+
+  lines.push("END:VCALENDAR");
+  return lines.join("\r\n");
+}
+
+        document.getElementById("addToCal").addEventListener("click", () => {
+          const blob = new Blob([makeICS()], { type: "text/calendar;charset=utf-8" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "furry-mons-agenda.ics";
+          a.click();
+          URL.revokeObjectURL(a.href);
+        });
+
+        render();
+      </script>
+    </section>
+
+  </main>
+
+  <div id="siteFooter"></div>
+</body>
+</html>
