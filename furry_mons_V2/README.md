@@ -1,16 +1,37 @@
-# Furry Mons — refonte (HTML + JS vanilla + Tailwind CDN)
+# 🐾 Furry Mons — Official Website
 
-## Config rapide
-- Change le lien externe "Badges" dans `assets/js/app.js` (BADGE_URL)
-- Mets tes liens réseaux dans `_partials/header.html` et `_partials/footer.html`
+Site officiel de la communauté **Furry Mons**.  
+Projet statique développé en **HTML + JavaScript Vanilla + Tailwind CSS (CDN)** et déployé sur **Netlify**.
 
-## Police Sakalangkong (branding)
-Le guide de marque mentionne Sakalangkong + Ubuntu.
-- Ubuntu est chargé via Google Fonts.
-- Pour Sakalangkong: ajoute `Sakalangkong.ttf` dans `assets/fonts/` (le CSS est déjà prêt).
-  (Vérifie la licence avant usage web.)
+---
 
-## Déploiement Netlify
-- Drag & drop le dossier sur Netlify **ou** connecte un repo Git
-- Publish directory: `.`
-# frms-V2
+## 🌈 Objectif
+
+Créer un site communautaire moderne, léger et facilement maintenable pour :
+
+- Présenter la communauté
+- Mettre en avant les artistes
+- Publier les événements
+- Centraliser les albums photo
+- Intégrer la boutique officielle
+- Fournir les mentions légales & RGPD
+
+Le design respecte strictement la **Branding Guideline Furry Mons** :
+- 🎨 Palette officielle (Sky, Mint, Lilac, Cocoa)
+- 🔤 Typographies : *Sakalangkong* (titres) + *Ubuntu* (texte)
+
+---
+
+## 🛠 Stack technique
+
+- HTML5
+- JavaScript Vanilla
+- Tailwind CSS (CDN)
+- Netlify (hébergement)
+- Google Photos (liens albums)
+- SumUp Store (boutique)
+
+✔ Aucun framework  
+✔ Aucune dépendance npm  
+✔ Aucun build step  
+
